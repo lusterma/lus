@@ -385,6 +385,51 @@
     .notice-image { width: 100%; max-width: 420px; height: auto; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: block; }
     #google_translate_element { position: fixed; top: 0; right: 0; z-index: 9999; padding: 0.5rem 1rem; border-radius: 0 0 0 8px; background: rgba(255,255,255,0.95); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
     #google_translate_element:empty { display: none; }
+
+    /* 2027年 新年のご挨拶（トップページ限定・期間外は非表示） */
+    .newyear-banner[hidden] { display: none !important; }
+    .newyear-banner {
+      position: relative; isolation: isolate; overflow: hidden;
+      display: flex; align-items: center; min-height: 136px;
+      margin: 0 0 1.35rem; padding: 1.1rem clamp(1.2rem, 4vw, 3rem);
+      border: 1px solid rgba(238, 205, 137, 0.55); border-radius: 12px;
+      background: linear-gradient(110deg, #101f2c 0%, #263340 57%, #94623a 100%);
+      box-shadow: 0 5px 24px rgba(0, 0, 0, 0.2); color: #fff7e4;
+    }
+    .newyear-banner::before {
+      content: ''; position: absolute; inset: 0; z-index: -2;
+      background:
+        linear-gradient(90deg, #101f2c 0%, rgba(16,31,44,.98) 33%, rgba(16,31,44,.74) 54%, rgba(16,31,44,.18) 100%),
+        radial-gradient(ellipse at 80% 0%, rgba(255,216,135,.9) 0%, rgba(231,160,69,.29) 26%, transparent 62%),
+        url('./cosen-jp/assets/cosen-g320-overview-640.jpg') right 37% / clamp(230px, 32vw, 420px) auto no-repeat;
+    }
+    .newyear-banner::after {
+      content: ''; position: absolute; inset: 7px; z-index: -1;
+      pointer-events: none; border: 1px solid rgba(255, 224, 161, 0.23); border-radius: 7px;
+    }
+    .newyear-banner__copy { position: relative; max-width: 100%; }
+    .newyear-banner__heading {
+      display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem 1rem;
+      color: #f7d995; line-height: 1.25; letter-spacing: 0.14em;
+      font-family: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+      font-size: clamp(1.65rem, 4vw, 2.6rem); font-weight: 700;
+      text-shadow: 0 2px 12px rgba(0,0,0,.4);
+    }
+    .newyear-banner__year {
+      font-family: Georgia, 'Times New Roman', serif; font-size: 0.72em;
+      letter-spacing: 0.06em; font-weight: 400; color: #e8c77f;
+    }
+    .newyear-banner__message { margin-top: 0.55rem; font-size: clamp(.83rem, 2.25vw, 1rem); line-height: 1.75; color: #fff8e8; font-weight: 500; }
+    @media (max-width: 700px) {
+      .newyear-banner { min-height: 128px; padding: .95rem 1.15rem; margin-bottom: 1.1rem; }
+      .newyear-banner::before {
+        background:
+          linear-gradient(90deg, rgba(16,31,44,.99) 0%, rgba(16,31,44,.93) 47%, rgba(16,31,44,.72) 100%),
+          radial-gradient(ellipse at 90% 0%, rgba(255,216,135,.75), transparent 62%),
+          url('./cosen-jp/assets/cosen-g320-overview-640.jpg') right 40% / 210px auto no-repeat;
+      }
+      .newyear-banner__heading { gap: .2rem .7rem; }
+    }
   </style>
 </head>
 <body>
@@ -399,6 +444,27 @@
   
   <header>
     <div class="header-inner">
+
+      <div class="newyear-banner" id="newyear-2027" role="region" aria-label="新年のご挨拶" hidden>
+        <div class="newyear-banner__copy">
+          <p class="newyear-banner__heading">謹賀新年 <span class="newyear-banner__year">2027</span></p>
+          <p class="newyear-banner__message">本年も確かな技術で、<wbr>ものづくりの現場を支えてまいります。</p>
+        </div>
+      </div>
+      <script>
+        (function () {
+          var banner = document.getElementById('newyear-2027');
+          var start = Date.parse('2027-01-01T00:00:00+09:00');
+          var end = Date.parse('2027-01-08T00:00:00+09:00');
+          function updateNewYearBanner() {
+            var now = Date.now();
+            banner.hidden = now < start || now >= end;
+          }
+          updateNewYearBanner();
+          window.addEventListener('pageshow', updateNewYearBanner);
+          document.addEventListener('visibilitychange', updateNewYearBanner);
+        })();
+      </script>
       <h1>広島県福山市の工作機械修理・出張修理</h1>
       
       <div class="company-highlight">
@@ -906,3 +972,4 @@
   <script src="modal.js" defer></script>
 </body>
 </html>
+
